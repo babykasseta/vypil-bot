@@ -1001,7 +1001,9 @@ def build_application() -> Application:
 
 def main():
     if not TELEGRAM_TOKEN:
-        raise SystemExit("Не задан TELEGRAM_TOKEN (переменная окружения или файл .env)")
+        raise SystemExit(
+            "Не задан токен бота: укажи TELEGRAM_TOKEN (или BOT_TOKEN / TELEGRAM_BOT_TOKEN) в переменных окружения или файле .env"
+        )
     logging.basicConfig(
         format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
         level=logging.INFO,
