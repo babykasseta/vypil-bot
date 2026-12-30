@@ -1,0 +1,14 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PILLS_DB_PATH: /data/pills.db
+      PORT: "8080"
+    volumes:
+      - bot_data:/data
+
+volumes:
+  bot_data:
